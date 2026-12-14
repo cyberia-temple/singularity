@@ -312,3 +312,18 @@ that finds nobody.
 - The drawn menu bar is opened with the pointer: there is no Alt to walk it from
   the keyboard, the way there would be with a native one. Every command in it
   has a working accelerator, and `--native-frame` brings the native bar back.
+
+### Local Monero account
+
+Receive → Monero → Connect monero-wallet-rpc uses account 0 of a separate
+mainnet wallet. Its address differs from the seed-derived receive-only QR.
+Back up this wallet independently. Feather and the blockchain alone do not
+provide wallet RPC. Close Feather before opening the same compatible wallet
+in monero-wallet-rpc. Never share the bridge wallet or its credentials.
+
+Run a synchronized mainnet monero-wallet-rpc on 127.0.0.1:18083 with digest
+authentication. Launch Cyberia with CYBERIA_XMR_LOGIN set to the matching
+username:password in its environment (use alphanumeric credentials). Requires
+curl on PATH. The app builds a signed transaction without relaying, then
+asks for confirmation in a native dialog. Check the recipient and fee.
+If relay times out, check history before retrying.

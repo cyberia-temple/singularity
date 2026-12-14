@@ -123,6 +123,7 @@ ipcRenderer.on('torrent:update', (_event, torrents) => {
 });
 
 contextBridge.exposeInMainWorld('cyberiaNative', {
+    monero: payment => ipcRenderer.invoke('wallet:xmr', payment),
     shell: info.shell,
     platform: info.platform,
     version: info.version,

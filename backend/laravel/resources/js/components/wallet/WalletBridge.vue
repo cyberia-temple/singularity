@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WalletOrbit from './WalletOrbit.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import HoldButton from '@/components/wallet/HoldButton.vue';
 import NetworkMark from '@/components/wallet/NetworkMark.vue';
@@ -753,6 +754,10 @@ const sign = async (): Promise<void> => {
         <h2 class="cw-title" style="margin: 22px 0 8px">
             {{ t('bridgeTitle') }}
         </h2>
+        <WalletOrbit
+            :from="route?.source ?? 'Network'"
+            :to="route?.destination ?? 'Cyberia'"
+        />
         <p class="cw-prose">{{ t('bridgeBody') }}</p>
 
         <!-- Corridors this wallet can sign the source leg of. -->

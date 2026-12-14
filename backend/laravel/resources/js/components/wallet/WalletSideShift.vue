@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WalletOrbit from './WalletOrbit.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import {
     coins as coinsRoute,
@@ -36,9 +37,9 @@ const ru = computed(() => locale.value === 'ru');
 const text = (en: string, russian: string) => (ru.value ? russian : en);
 const coins = ref<Coin[]>([]);
 const deposit = ref('ETH');
-const settle = ref('BTC');
-const depositNetwork = ref('ethereum');
-const settleNetwork = ref('bitcoin');
+const settle = ref('LTC');
+const depositNetwork = ref('robinhood');
+const settleNetwork = ref('litecoin');
 const amount = ref('');
 const settleAddress = ref('');
 const refundAddress = ref('');
@@ -60,6 +61,9 @@ const usable = (c: Coin, kind: 'deposit' | 'settle') =>
                 n,
             ),
     );
+const robin = computed(() =>
+    coins.value.filter((c) => usable(c, 'deposit').includes('robinhood')),
+);
 const sourceCoins = computed(() =>
     coins.value.filter((c) => usable(c, 'deposit').length),
 );
@@ -175,6 +179,10 @@ const create = async () => {
             ← {{ text('Wallet', 'Кошелёк') }}
         </button>
         <h2 class="cw-title" style="margin: 22px 0 8px">SideShift</h2>
+        <WalletOrbit
+            :from="deposit + ' · ' + depositNetwork"
+            :to="settle + ' · ' + settleNetwork"
+        />
         <p class="cw-prose">
             {{
                 text(
@@ -184,6 +192,30 @@ const create = async () => {
             }}
         </p>
         <template v-if="!shift">
+            <div
+                v-if="robin.length"
+                style="display: flex; flex-wrap: wrap; gap: 6px"
+            >
+                <button
+                    type="button"
+                    class="cw-btn cw-btn-secondary"
+                    v-for="c in robin"
+                    :key="c.coin"
+                    @click="
+                        deposit = c.coin;
+                        depositNetwork = 'robinhood';
+                        settle = 'LTC';
+                        settleNetwork = 'litecoin';
+                        amount = '';
+                        refundAddress = '';
+                        settleAddress = '';
+                        refundMemo = '';
+                        settleMemo = '';
+                    "
+                >
+                    {{ c.coin }} · Robinhood → LTC
+                </button>
+            </div>
             <div class="ss-grid">
                 <label
                     ><span>{{ text('You send', 'Отдаёте') }}</span

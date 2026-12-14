@@ -1422,7 +1422,11 @@ export const useMultiWallet = (rpc: WalletRpcEndpoints = {}) => {
     const swapV4 = async (
         quote: V4Quote,
         onSubmitted?: (step: 'approval' | 'swap', hash: string) => void,
-        onConfirmed?: (step: 'approval', hash: string, outcome: 'confirmed' | 'failed') => void,
+        onConfirmed?: (
+            step: 'approval',
+            hash: string,
+            outcome: 'confirmed' | 'failed',
+        ) => void,
     ): Promise<string> => {
         const chainId: WalletChainId = 'cyberia_fuji';
         const account = accounts.value.find(
@@ -1864,7 +1868,9 @@ export const useMultiWallet = (rpc: WalletRpcEndpoints = {}) => {
 
     const chainAdmin = {
         tokenOperation: (request: AdminRequest): Promise<string> =>
-            chainWrite((source, rpcUrl) => submitOperation(source, request, rpcUrl)),
+            chainWrite((source, rpcUrl) =>
+                submitOperation(source, request, rpcUrl),
+            ),
         setFeeConfig: (
             config: FeeConfig,
             latestBaseFee: bigint,
@@ -2300,6 +2306,19 @@ export const useMultiWallet = (rpc: WalletRpcEndpoints = {}) => {
         launchToken,
         tokenAction,
         domains,
+        majority: (request: import('@/lib/wallet/majority').Request) =>
+            domainWrite(async (source, url) => {
+                const { JsonRpcProvider } = await import('ethers');
+                const { evmSigner } = await import('@/lib/wallet/keys');
+                const { majority } = await import('@/lib/wallet/majority');
+                const { cyberiaReadRpcUrl } = await import('@/lib/evmChains');
+                return majority(
+                    evmSigner(source).connect(
+                        new JsonRpcProvider(url || cyberiaReadRpcUrl(), 49406),
+                    ),
+                    request,
+                );
+            }),
         chainAdmin,
         /** Encrypted chat: the public identity, and sealing under it. */
         chatIdentity,

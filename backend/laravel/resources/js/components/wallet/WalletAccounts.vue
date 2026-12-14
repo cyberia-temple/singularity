@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WalletMajority from './WalletMajority.vue';
 import { computed, ref } from 'vue';
 import NetworkMark from '@/components/wallet/NetworkMark.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -154,6 +155,7 @@ const commitRename = async (id: string): Promise<void> => {
         </button>
 
         <h2 class="cw-title" style="margin: 22px 0 8px">{{ t('accounts') }}</h2>
+        <WalletMajority :wallet="wallet" />
         <p class="cw-prose">{{ t('accountsBody') }}</p>
 
         <div class="cw-stack" style="gap: 8px; margin-top: 20px">

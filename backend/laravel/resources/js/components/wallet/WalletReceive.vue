@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WalletMonero from './WalletMonero.vue';
 import { computed, ref } from 'vue';
 import NetworkMark from '@/components/wallet/NetworkMark.vue';
 import QrCode from '@/components/wallet/QrCode.vue';
@@ -140,6 +141,7 @@ const payoutOffered = computed(
             </button>
         </div>
 
+        <WalletMonero v-if="chain === 'monero'" />
         <div style="align-self: center">
             <QrCode
                 :value="account.address"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WalletOrbit from './WalletOrbit.vue';
 import {
     computed,
     nextTick,
@@ -69,7 +70,7 @@ const props = defineProps<{
     chain: WalletChainId;
 }>();
 
-const emit = defineEmits<{ back: []; networks: [] }>();
+const emit = defineEmits<{ back: []; networks: []; sideshift: [] }>();
 
 const { t } = useLocale(walletMessages);
 
@@ -855,7 +856,18 @@ watch(sourceChainId, () => {
         <h2 class="cw-title" style="margin: 22px 0 8px">
             {{ t('crossTitle') }}
         </h2>
+        <WalletOrbit
+            :from="source?.name ?? 'Origin'"
+            :to="destination?.name ?? 'Destination'"
+        />
         <p class="cw-prose">{{ t('crossBody') }}</p>
+        <button
+            type="button"
+            class="cw-btn cw-btn-secondary"
+            @click="emit('sideshift')"
+        >
+            SideShift · Robinhood → LTC
+        </button>
 
         <p v-if="loading" class="cw-prose" style="margin-top: 20px">
             {{ t('crossLoading') }}

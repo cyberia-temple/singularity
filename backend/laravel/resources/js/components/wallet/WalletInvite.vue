@@ -389,7 +389,7 @@ const stateLabel = (row: ReferralRewardRow): string =>
                     class="cw-invite-toast"
                 >
                     <img
-                        src="/favicon.svg"
+                        :src="'/favicon.svg'"
                         alt=""
                         class="cw-invite-toast-icon"
                     />

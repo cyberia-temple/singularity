@@ -2724,6 +2724,7 @@ watch(
                     />
 
                     <WalletCrossSwap
+                        @sideshift="openSection('sideshift')"
                         v-else-if="section === 'crosschain'"
                         :wallet="wallet"
                         :chain="chain"

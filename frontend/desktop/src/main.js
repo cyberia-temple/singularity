@@ -1077,6 +1077,11 @@ if (!app.requestSingleInstanceLock()) {
                 windowEdge: currentWindowEdge(),
             };
         });
+        const monero = require('./monero').handler(async detail => (await dialog.showMessageBox(mainWindow, {type:'warning',message:'Send Monero?',detail,buttons:['Cancel','Send'],defaultId:0,cancelId:0})).response===1);
+        ipcMain.handle('wallet:xmr', (event, payment) => {
+            if (!isTrustedPageEvent(event) || event.senderFrame !== event.sender.mainFrame) throw Error('Local wallet only');
+            return monero(payment);
+        });
         ipcMain.handle('shell:set-startup', (event, enabled) => {
             if (!isTrustedPageEvent(event)) {
                 return { available: false, enabled: false, error: 'forbidden' };
