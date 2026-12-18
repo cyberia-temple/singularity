@@ -26,6 +26,7 @@ interface DesktopStartupBridge extends NativeStartupState {
 }
 
 interface DesktopBridge {
+    downloadUpdate?: () => Promise<string | null>;
     shell?: string;
     version?: string;
     /** The proxy in force for this window, as the shell describes it. */

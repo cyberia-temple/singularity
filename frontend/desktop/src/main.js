@@ -1054,6 +1054,10 @@ if (!app.requestSingleInstanceLock()) {
         );
 
         ipcMain.on('shell:retry', () => loadApp());
+        ipcMain.handle('shell:download-update', (event) => {
+            if (!isTrustedPageEvent(event)) throw new Error('Untrusted page');
+            return require('./update').downloadUpdate(net, shell, app.getVersion());
+        });
         ipcMain.on('shell:open-external', (_event, url) => openExternal(url));
         // Opening the window is all the site (and the offline page) may do:
         // reading and changing the proxy lives behind the window's own preload.

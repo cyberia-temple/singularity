@@ -2,6 +2,7 @@
 import { usePage } from '@inertiajs/vue3';
 import { Bell, ExternalLink, Power, Volume2 } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import WalletRelease from '@/components/wallet/WalletRelease.vue';
 import WalletSync from '@/components/wallet/WalletSync.vue';
 import WalletTelegramLink from '@/components/wallet/WalletTelegramLink.vue';
 import { LOCALE_LABELS, useLocale } from '@/composables/useLocale';
@@ -389,6 +390,8 @@ onBeforeUnmount(unsubscribe);
                 {{ t('preferencesBody') }}
             </p>
         </div>
+
+        <WalletRelease />
 
         <div class="cw-stack" style="gap: 0; margin-bottom: 24px">
             <button

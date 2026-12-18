@@ -315,9 +315,7 @@ jobs:
 
           fi
           cat > notes.md <<EOF
-          The Cyberia wallet as a native app. It is a shell around
-          https://cyberia.church, so it updates with the site — you only reinstall
-          when the shell itself changes.
+          Wallet Settings now show the installed version and change history. Desktop checks for a newer release and opens the matching installer in your browser. Mobile reloads the latest wallet interface from the site.
 
           **Windows** — \`Cyberia-Setup-x64.exe\` to install, \`Cyberia-portable-x64.exe\`
           to run without installing. Unsigned, so SmartScreen shows "Windows protected

@@ -13,7 +13,10 @@ export default defineConfig({
     envDir: false,
     publicDir: false,
     base: '/',
-    plugins: [tailwindcss(), vue()],
+    plugins: [
+        tailwindcss(),
+        vue({ template: { transformAssetUrls: { includeAbsolute: false } } }),
+    ],
     resolve: {
         alias: { '@': path.join(resources, 'js'), buffer: 'buffer/' },
         dedupe: ['vue'],

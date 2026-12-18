@@ -127,6 +127,7 @@ contextBridge.exposeInMainWorld('cyberiaNative', {
     shell: info.shell,
     platform: info.platform,
     version: info.version,
+    downloadUpdate: () => ipcRenderer.invoke('shell:download-update'),
     localWallet: info.localWallet === true,
     url: info.url,
     proxy: info.proxy,
